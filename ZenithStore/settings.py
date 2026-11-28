@@ -158,3 +158,11 @@ from django.contrib.messages import constants as messages
 MESSAGE_TAGS = {
     messages.ERROR: "", # name of bootstrap class
 }
+
+# SMTP configure email host
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_HOST_USER = "veshaligupta97@gmail.com"
+EMAIL_HOST_PASSWORD = 'gbvd pvwy tbds ngaz'
+EMAIL_USE_TLS = True
+
