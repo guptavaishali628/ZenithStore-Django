@@ -156,7 +156,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 from django.contrib.messages import constants as messages
 
 MESSAGE_TAGS = {
-    messages.ERROR: "", # name of bootstrap class
+    messages.ERROR: "danger", # name of bootstrap class
 }
 
 # SMTP configure email host

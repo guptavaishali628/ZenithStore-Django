@@ -74,7 +74,7 @@
                 <div class="user-greeting">
                     <span class="guest-text">Welcome {{user.first_name}}</span>
                     <div class="auth-links">
-                        <a href="#" class="text-decoration-none">Dashboard</a>
+                        <a href="{% url 'dashboard' %}" class="text-decoration-none">Dashboard</a>
                         <span class="pipe">|</span>
                         <a href="{% url 'logout' %}" class="text-decoration-none">Logout</a>
                     </div>

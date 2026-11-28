@@ -70,7 +70,7 @@ def login(request):
 
         if user is not None:
             auth.login(request, user)
-            # messages.sucess(request, 'Welcome, you are now logged in!')
+            messages.sucess(request, 'Welcome, you are now logged in!')
             return redirect('home')
 
         else:
@@ -100,3 +100,11 @@ def activate(request, uidb64, token):
     else:
         messages.error(request, 'Invalid activation link')
         return redirect('register')
+
+# dashboard function(access only when logged in)
+@login_required(login_url='login')
+def dashboard(request):
+    return render(request,'accounts/dashboard.html')
+
+
+    

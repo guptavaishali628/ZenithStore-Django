@@ -119,3 +119,144 @@
 .zenith-link:hover {
   color: #d97706;
 }
+/* ================= DASHBOARD STYLES ================= */
+.zenith-dash-section {
+  background-color: #f8f9fa;
+  padding: 3rem 0;
+  min-height: 75vh;
+}
+
+/* Back Button */
+.btn-zenith-back {
+  background-color: #ffffff;
+  color: #0a1128;
+  border: 1px solid #ced4da;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.45rem 1.1rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.btn-zenith-back:hover {
+  background-color: #0a1128;
+  border-color: #0a1128;
+  color: #e5a93c;
+}
+
+/* Left Sidebar Menu */
+.zenith-dash-sidebar .list-group-item {
+  border: 1px solid #e9ecef;
+  color: #0a1128;
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.85rem 1.25rem;
+  transition: all 0.2s ease;
+}
+
+.zenith-dash-sidebar .list-group-item:hover {
+  background-color: #fef9ef;
+  color: #0a1128;
+}
+
+.zenith-dash-sidebar .list-group-item.active {
+  background-color: #0a1128;
+  border-color: #0a1128;
+  color: #e5a93c;
+  font-weight: 600;
+}
+
+/* Logout Button */
+.btn-zenith-logout {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  color: #0a1128;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.btn-zenith-logout:hover {
+  background-color: #0a1128;
+  border-color: #0a1128;
+  color: #e5a93c;
+}
+
+/* Right Main Order Card */
+.zenith-dash-card {
+  background: #ffffff;
+  border: 1px solid #e9ecef;
+  border-top: 3px solid #e5a93c;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(10, 17, 40, 0.04);
+}
+
+.zenith-dash-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #edf0f2;
+  padding: 1.15rem 1.5rem;
+  font-size: 0.92rem;
+}
+
+.zenith-order-id {
+  color: #0a1128;
+  font-weight: 700;
+}
+
+.zenith-section-label {
+  color: #0a1128;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 0.5rem;
+}
+
+/* Product Thumb & Action Buttons */
+.zenith-order-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #e9ecef;
+  background-color: #f8f9fa;
+}
+
+.btn-zenith-track {
+  background-color: #0a1128;
+  color: #e5a93c;
+  border: 1px solid #0a1128;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.4rem 0.95rem;
+  border-radius: 5px;
+  transition: all 0.2s ease;
+}
+
+.btn-zenith-track:hover {
+  background-color: #16234d;
+  color: #ffffff;
+}
+
+.btn-zenith-details {
+  background-color: transparent;
+  color: #0a1128;
+  border: 1px solid #ced4da;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.4rem 0.95rem;
+  border-radius: 5px;
+  transition: all 0.2s ease;
+}
+
+.btn-zenith-details:hover {
+  border-color: #e5a93c;
+  background-color: #fef9ef;
+  color: #0a1128;
+}
