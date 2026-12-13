@@ -1,5 +1,6 @@
 from django.db import models
 from store.models import Product, Variation
+from accounts.models import Account
 
 # Create your models here.
 # cart model
@@ -12,6 +13,8 @@ class Cart(models.Model):
 
 # CartItem Model
 class CartItem(models.Model):
+    # add the user field to the CartItem model
+    user=models.ForeignKey(Account, on_delete=models.CASCADE, null=True)
     product=models.ForeignKey(Product, on_delete=models.CASCADE)
     # store variation here
     variations=models.ManyToManyField(Variation, blank=True)
