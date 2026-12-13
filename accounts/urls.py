@@ -10,4 +10,10 @@ urlpatterns = [
 
     # activate link create
     path('activate/<uidb64>/<token>', views.activate, name='activate'),
+    #  forget password
+    path('forgetPassword/', views.forgetPassword, name='forgetPassword'),
+    # resetpassword_validate
+    path('resetPassword_validate/<uidb64>/<token>/', views.resetPassword_validate, name='resetPassword_validate'),
+    # reset password
+    path('resetPassword/', views.resetPassword, name='resetPassword'),
 ]
