@@ -4,6 +4,7 @@ from .models import Account
 from django.contrib import messages , auth
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
+
 # verification email
 from django.contrib.auth.tokens import default_token_generator
 from django.contrib.sites.shortcuts import get_current_site
@@ -14,6 +15,9 @@ from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 
 from carts.views import cart_id
 from carts.models import Cart, CartItem
+
+# import requests
+import requests
 
 # Create your views here.
 # create register function
@@ -111,7 +115,17 @@ def login(request):
 
             auth.login(request, user)
             messages.success(request, 'Welcome, you are now logged in!')
-            return redirect('home')
+            # here we use the HTTP_REFERER to redirect the user to the previous page after login
+            url = request.META.get('HTTP_REFERER')
+            try:
+                query = requests.utils.urlparse(url).query
+                # next=/cart/checkout/
+                params = dict(x.split('=') for x in query.split('&'))
+                if 'next' in params:
+                    nextPage = params['next']
+                    return redirect(nextPage)
+            except:
+                return redirect('dashboard')
 
         else:
             messages.error(request, 'Invalid login credentials!')

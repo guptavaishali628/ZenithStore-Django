@@ -104,9 +104,14 @@ def add_cart(request, product_id):
                     product_variation.append(variation)
                 except:
                     pass    
-        
+        try:
+            cart = Cart.objects.get(cart_id=cart_id(request))
+        except Cart.DoesNotExist:
+            cart = Cart.objects.create(cart_id=cart_id(request))
+        cart.save()
+
         # first check cart item is available or not
-        is_cart_item_exists = CartItem.objects.filter(product=product, user=current_user).exists()
+        is_cart_item_exists = CartItem.objects.filter(product=product, cart=cart).exists()
 
         # try:
         if is_cart_item_exists:
@@ -116,7 +121,7 @@ def add_cart(request, product_id):
             # cart_item = CartItem.objects.create(product=product, quantity=1, cart=cart)
 
             # instead of creating we have to filter the cart item
-            cart_item = CartItem.objects.filter(product=product, user=current_user)
+            cart_item = CartItem.objects.filter(product=product, cart=cart)
             ex_var_list = []
             # cart_item_id
             id=[]
@@ -135,7 +140,7 @@ def add_cart(request, product_id):
 
             else:  
                 # Add Variation in Cart Item
-                item = CartItem.objects.create(product=product, quantity=1, user=current_user)
+                item = CartItem.objects.create(product=product, quantity=1, cart=cart)
                 if len(product_variation)>0:
                     item.variations.clear()
                     item.variations.add(*product_variation)
@@ -149,7 +154,7 @@ def add_cart(request, product_id):
             cart_item = CartItem.objects.create(
                 product=product,
                 quantity=1,
-                user=current_user,
+                cart=cart,
             )    
             # Add Variation in Cart Item
             if len(product_variation)>0:
@@ -232,8 +237,11 @@ def checkout(request, total=0, quantity=0, cart_items=None):
     try:
         tax=0
         grand_total=0
-        cart=Cart.objects.get(cart_id=cart_id(request))
-        cart_items=CartItem.objects.filter(cart=cart, is_active=True)
+        if request.user.is_authenticated:
+            cart_items=CartItem.objects.filter(user=request.user, is_active=True)
+        else:
+            cart=Cart.objects.get(cart_id=cart_id(request))
+            cart_items=CartItem.objects.filter(cart=cart, is_active=True)
         for cart_item in cart_items:
             total += (cart_item.product.price * cart_item.quantity)
             quantity += cart_item.quantity
