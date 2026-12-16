@@ -45,6 +45,8 @@ INSTALLED_APPS = [
     'store',
     # 4-> app (cart)
     'carts',
+    # 5-> app (orders)
+    'orders',
 ]
 
 MIDDLEWARE = [

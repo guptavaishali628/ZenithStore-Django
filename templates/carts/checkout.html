@@ -17,7 +17,7 @@
       </a>
     </div>
 
-    <form action="" method="POST">
+    <form action="{% url 'place_order' %}" method="POST">
       {% csrf_token %}
       <div class="row">
         <!-- LEFT COLUMN: BILLING ADDRESS -->

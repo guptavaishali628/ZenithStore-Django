@@ -24,9 +24,15 @@ from django.conf import settings
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    
     # create path
     path('', views.home, name='home'),
+    # store
     path('store/', include('store.urls')),
+    # carts
     path('carts/', include('carts.urls')),
+    # accounts
     path('accounts/', include('accounts.urls')),
+    # orders
+    path('orders/', include('orders.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
