@@ -11,6 +11,10 @@ import datetime
 
 # Create your views here.
 
+# created payment view function to handle the payment processing logic. This function will be responsible for processing the payment details, saving them to the database, and returning an appropriate response to the user.
+def payments(request):
+    return render(request, 'orders/payments.html')
+
 # create place_order view function to handle the order placement logic. This function will be responsible for processing the order details, saving them to the database, and returning an appropriate response to the user.
 def place_order(request, total=0, quantity=0):
     current_user = request.user
