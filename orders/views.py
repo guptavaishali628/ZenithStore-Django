@@ -49,6 +49,7 @@ def place_order(request, total=0, quantity=0):
             data.country = form.cleaned_data['country']
             data.state = form.cleaned_data['state']
             data.city = form.cleaned_data['city']
+            data.pincode = form.cleaned_data['pincode']
             data.order_note = form.cleaned_data['order_note']
             data.order_total = grand_total
             data.tax = tax
@@ -64,7 +65,17 @@ def place_order(request, total=0, quantity=0):
             order_number = current_date + str(data.id) # concatenate the formatted date string with the order id to create a unique order number
             data.order_number = order_number # assign the generated order number to the order instance 
             data.save()
-            return redirect('checkout')
+
+            # here, we retrieve the order instance from the database using the current user and the generated order number. We then create a context dictionary containing the order details, cart items, total amount, tax, and grand total. Finally, we redirect the user to the checkout page where they can review their order before proceeding with payment.
+            order = Order.objects.get(user=current_user, is_ordered=False, order_number=order_number)
+            context = {
+                'order': order,
+                'cart_items': cart_items,
+                'total': total,
+                'tax': tax,
+                'grand_total': grand_total,
+            }
+            return render(request, 'orders/payments.html', context)
 
         else:
             return redirect('checkout')

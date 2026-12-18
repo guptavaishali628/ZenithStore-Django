@@ -38,6 +38,7 @@ class Order(models.Model):
    country = models.CharField(max_length=50)
    state = models.CharField(max_length=50)
    city = models.CharField(max_length=50)
+   pincode = models.CharField(max_length=10, blank=True, null=True)
    order_note = models.CharField(max_length=100, blank=True)
    order_total = models.FloatField()
    tax = models.FloatField()
@@ -46,7 +47,7 @@ class Order(models.Model):
    is_ordered = models.BooleanField(default=False)
    created_at = models.DateTimeField(auto_now_add=True)
    updated_at = models.DateTimeField(auto_now=True)
-
+   
    def __str__(self):
        return self.first_name
 

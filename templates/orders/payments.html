@@ -5,6 +5,25 @@
 <!-- carts Specific CSS -->
 <link rel="stylesheet" href="{% static 'css/cart.css' %}">
 <style>
+  .review-heading {
+    color: #0a1128;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e6ee;
+    position: relative;
+  }
+  .review-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 60px;
+    height: 3px;
+    background-color: #ffc107;
+    border-radius: 2px;
+  }
   .theme-review-card {
     background-color: #ffffff;
     border: 1px solid #e2e6ee !important;
@@ -49,7 +68,9 @@
       </a>
       <span class="badge bg-dark text-warning px-3 py-2">Order #{{ order.order_number }}</span>
     </div>
-
+    <h4 class="review-heading mb-3">
+      Review Your Order <span style="color: #6c757d; font-weight: 500;">&</span> Make Payment
+    </h4>
     <div class="row">
       <!-- LEFT COLUMN: THEME-HIGHLIGHTED BOOTSTRAP CARDS -->
       <aside class="col-lg-8">
@@ -61,9 +82,13 @@
             <a href="{% url 'checkout' %}" class="btn btn-sm btn-outline-dark">Edit</a>
           </h5>
           <div class="card-body">
-            <p class="card-text fw-bold text-dark mb-1">{{ order.full_name }}</p>
-            <p class="card-text text-muted mb-1">{{ order.full_address }}</p>
+            <p class="card-text fw-bold text-dark mb-1">{{ order.first_name }} {{ order.last_name }}</p>
+            <p class="card-text text-muted mb-1">{{ order.address_line_1 }}</p>
+            {% if order.address_line_2 %}
+              <p class="card-text text-muted mb-1">{{ order.address_line_2 }}</p>
+            {% endif %}
             <p class="card-text text-muted mb-2">{{ order.city }}, {{ order.state }}, {{ order.country }}</p>
+            <p class="card-text text-muted mb-2">Pincode: {{ order.pincode }}</p>
             <div class="theme-highlight-box small text-muted">
               <span class="me-3"><strong class="text-dark">Email:</strong> {{ order.email }}</span>
               <span><strong class="text-dark">Phone:</strong> {{ order.phone }}</span>
@@ -174,10 +199,7 @@
             <!-- Action Buttons -->
             <div class="d-grid gap-2 mb-2">
               <div id="paypal-button-container">
-                <a href="{% url 'payments' %}" class="btn btn-checkout w-100">
-                  <span>Make Payment</span>
-                  <i class="fa-solid fa-arrow-right ms-1"></i>
-                </a>
+                <!-- here paypal button load krna hai -->
               </div>
               <a href="{% url 'store' %}" class="btn btn-continue-shop">
                 Continue Shopping
@@ -195,4 +217,31 @@
 
 </div>
 </section>
+<!-- here paypal button load karna hai -->
+<script>
+    // Render the PayPal button into #paypal-button-container
+    paypal.Buttons({
+
+        // Set up the transaction
+        createOrder: function(data, actions) {
+            return actions.order.create({
+                purchase_units: [{
+                    amount: {
+                        value: '{{ grand_total|floatformat:2 }}'
+                    }
+                }]
+            });
+        },
+
+        // Finalize the transaction
+        onApprove: function(data, actions) {
+            return actions.order.capture().then(function(details) {
+                // Show a success message to the buyer
+                console.log(details);
+                alert('Transaction completed by ' + details.payer.name.given_name + '!');
+            });
+        }
+
+    }).render('#paypal-button-container');
+</script>
 {% endblock %}
